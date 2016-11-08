@@ -94,13 +94,13 @@ On the server side (in your app or module) you can simply broadcast commands as 
                   `'anotherVar' => 'Some other value'
                    );
 
-        `$this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );`
+        `$this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );```
 
 
 Here is a more pseudo-complete example, with dependency injection:
 
 
-<?php
+```php
 namespace Drupal\my_module\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
@@ -151,7 +151,7 @@ class MyController extends ControllerBase {
 
 	...
 }
-
+```
 ### Configuring the Client-Side Javascript
 
 
@@ -190,4 +190,3 @@ If you have the need, you can also trigger/broadcast events straight from your a
 var triggered = someChannel.trigger('some-event-name', { your: data }
 
 ```
-
