@@ -95,3 +95,99 @@ On the server side (in your app or module) you can simply broadcast commands as 
                    );
 
         `$this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );`
+
+
+Here is a more pseudo-complete example, with dependency injection:
+
+
+<?php
+namespace Drupal\my_module\Controller;
+
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Config\ConfigFactory;
+use Drupal\Core\Session\AccountInterface;
+
+use Drupal\pusher_integration\Controller\PusherController;
+
+class MyController extends ControllerBase {
+
+  protected $configFactory;
+  protected $currentUser;
+  protected $pusher;
+
+  public function __construct( ConfigFactory $configFactory, AccountInterface $account )
+  {
+    $this->configFactory = $configFactory;
+    $this->currentUser = $account;
+
+    $this->pusher = new PusherController( $configFactory, $currentUser );
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+      $container->get('config.factory'),
+      $container->get('current_user'),
+    );
+  }
+
+  ...
+
+  public function foo()
+  {
+		...
+
+    $data = array(
+      'someVar' => 'Some value',
+      'anotherVar' => 'Some other value'
+    );
+
+    $this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );
+
+		...
+  }
+
+	...
+}
+
+### Configuring the Client-Side Javascript
+
+
+The module will create a global Javascript object called pusher. You may use it to access the Pusher connection that is created automatically for you on page loads. Additionally, it will create the following global Javascript variables that can be used to access various Pusher channels:
+
+pusher*
+the global Pusher object
+*pusherChannels*
+array of public channels the user is subscribed to.
+*privateChannels*
+array of private channels the user is subscribed to.
+*presenceChannels*
+array of presence channels the user is subscribed to.
+
+Here is an example of creating your own channel and subscribing to an event:
+
+```javascript
+var myChannel;
+
+if (pusher)
+{
+  myChannel = pusher.subscribe(‘your-channel-name-here');
+
+  // Bind to the “your-event-name-here" event, so we can listen for it to come across
+  pusher.bind(‘your-event-name-here', function(data) {
+	// Access your event information via the "data" object once the event is received by the client/browser
+	console.log( data );
+  });
+
+}
+
+
+If you have the need, you can also trigger/broadcast events straight from your app via Javascript as well:
+
+```javascript
+var triggered = someChannel.trigger('some-event-name', { your: data }
+
+```
+
