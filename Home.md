@@ -186,8 +186,12 @@ if (pusher)
 
 }
 
+```
+
 
 If you have the need, you can also trigger/broadcast events straight from your app via Javascript as well:
+
+
 
 ```javascript
 var triggered = someChannel.trigger('some-event-name', { your: data }
