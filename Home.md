@@ -145,17 +145,17 @@ class MyController extends ControllerBase {
 
 The module will create a global Javascript object called Pusher. You may use it to access the Pusher connection that is created automatically for you on page loads. Additionally, it will create the following global Javascript variables that can be used to access various Pusher channels:
 
-*Pusher*
++ *Pusher*
 the global Pusher object
 
-*PusherChannels*
-array of public channels the user is subscribed to.
++ *PusherChannels*
+array of public channels the user is subscribed to
 
-*privateChannels*
-array of private channels the user is subscribed to.
++ *privateChannels*
+array of private channels the user is subscribed to
 
-*presenceChannels*
-array of presence channels the user is subscribed to.
++ *presenceChannels*
+array of presence channels the user is subscribed to
 
 Here is an example of creating your own channel and subscribing to an event:
 
