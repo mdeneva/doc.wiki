@@ -8,9 +8,8 @@ In this tutorial we will be looking at integrating Pusher realtime message broad
 
 ###What are Push Notifications
 
-In essence push notifications are similar to instant messages, but are targeted at the users of a given application. They are used to provide important real time updates and in the case of a mobile application can work even if the device is locked or the application
-is not currently running (provided the application is installed an the user opted in to receive push notifications). Similarly push is also supported in modern browsers and is able to present users with updates and information even when their browser is not open at the application site.
-Having said that, support for push messages introduces additional complexity as different vendors use different APIs and onboarding processes to support push notifications. For example supporting Android, iOS and web browsers might require different implementations in your application.
+In essence push notifications are similar to instant messages, but are targeted at the users of a given application. They are used to provide important real time updates and in the case of a mobile application can work even if the device is locked or the application is not currently running (provided the application is installed an the user opted in to receive push notifications). Similarly push is also supported in modern browsers and is able to present users with updates and information even when their browser is not open at the application site.
+Having said that, support for push messages introduces additional complexity as different vendors use different APIs and onboarding processes to support push notifications. For example, supporting Android, iOS and web browsers might require different implementations in your application.
 
 ###Pusher advantage
 
