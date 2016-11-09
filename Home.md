@@ -60,19 +60,19 @@ PUSHER CHANNEL NAME can contain the following values:
 ###Setting up the Dependency
 In your *.info.yml file, you need to set up the dependency so that Drupal knows that installing your module will require installing this one as well.
 
->>`name: MyModule`
+>`name: MyModule`
 
->>`type: module` 
+>`type: module` 
 
->>`description: Some description here.`
+>`description: Some description here.`
 
->>`package: MyModule`
+>`package: MyModule`
 
->>`core: 8.x`
+>`core: 8.x`
 
->>`dependencies:`
+>`dependencies:`
 
->>>` - pusher_integration:pusher_integration`
+>` - pusher_integration:pusher_integration`
 
 
 ###Configuring the Server-Side PHP 
