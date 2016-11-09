@@ -3,8 +3,8 @@
 ##Introduction
 
 Drupal is an open-source web content management platform for content, community, blogging and e-commerce. It currently serves at least 2.2% of all websites worldwide.
-Being an open-source platform there are thousands of contributors world-wide and modularity is one of its core principles.
-In this tutorial we will be looking at integrating Pusher realtime message broadcasting into your Drupal websites or apps.
+Since it's an open-source platform there are thousands of contributors world-wide and modularity is one of its core principles.
+In this tutorial we'll be looking at integrating Pusher realtime message broadcasting into your Drupal websites or apps.
 
 ###What are Push Notifications
 
