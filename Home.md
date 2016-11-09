@@ -1,55 +1,47 @@
 #Integrating Pusher with Drupal 8
 
-##What are Push Notifications?
+##Introduction
 
-Simply put push notifications are the messages that pop on the screen of your mobile phone even when it is locked and the app that the message is sent by is not necessarily open (the only prerequisite is the user must have installed your app and opted in for receiving push notifications the first time they opened the app on their device).
-App publishers use push notification messages to engage users and present them with relevant messages and content. 
-As push notification technology becomes more and more sophisticated, mobile push messages become an integral part of any successful marketing strategy. 
+Drupal is an open-source web content management platform for content, community, blogging and e-commerce. It currently serves at least 2.2% of all websites worldwide.
+Being an open-source platform there are thousands of contributors world-wide and modularity is one of its core principles.
+In this tutorial we will be looking at integrating Pusher realtime message broadcasting into your Drupal websites or apps.
 
-##Why Should You be Using Pusher 
+###What are Push Notifications
 
-Using Pusher you can instantly update browsers, apps and IoT devices with new messages, content or events. Our event-based abstraction makes it simple to bind UI interactions to events that are triggered from any client or server. Once configured your push notification service will work on all platforms and devices your customers use. 
+In essence push notifications are similar to instant messages, but are targeted at the users of a given application. They are used to provide important real time updates and in the case of a mobile application can work even if the device is locked or the application
+is not currently running (provided the application is installed an the user opted in to receive push notifications). Similarly push is also supported in modern browsers and is able to present users with updates and information even when their browser is not open at the application site.
+Having said that, support for push messages introduces additional complexity as different vendors use different APIs and onboarding processes to support push notifications. For example supporting Android, iOS and web browsers might require different implementations in your application.
 
-##Introduction to Drupal
+###Pusher advantage
 
-Drupal is an open-source web content management platform for content, community, blogging,  e-commerce. Written in PHP it provides the back-end for at least 2.2% of all websites worldwide. 
-Using Drupal reduces the development time for a new website (from weeks to days) and provides content management interface that is easy to use even by non-technical people, not to mention its rock-solid security, theming, clean-code and modern web-publishing capabilities.  
+Using Pusher allows you to use unified API to deliver instant updates and notifications to your customers across all platforms.
+With Pusher you can instantly update browsers, apps and IoT devices with new messages, content or events. Our event-based abstraction makes it simple to bind UI interactions to events that are triggered from any client or server. Once configured your push notification service will work on all platforms and devices your customers use.
 
-Since Drupal is an open-source platform there are thousands of contributors world-wide. Modularity is one of its core principles - new modules are constantly added and functionality builds up like lego bricks. In this tutorial we will be looking at integrating Pusher realtime message broadcasting into your Drupal websites or apps.
+##Integrating Pusher
 
-###Before We Begin
-* You have installed Drupal 8.x by following the instructions here: [Installing Drupal](https://www.drupal.org/docs/8/install "Drupal Install")
-  
-* You are using PHP 5.5 or higher
-* You have created an account at [Pusher](https://pusher.com "Pusher's Homepage")
-. You will need your app_id, key and secret
-
-* You have Composer Manager and Entity Drupal modules installed (Pusher Notification module requires those)
-
-* You have enabled client events on your App settings tab after logging into [Pusher](https://pusher.com "Pusher's Homepage")
-
+###Prerequisites
+* Existing Drupal 8.x installation with **Composer Manager** and **Entity** drupal modules installed.
+* You have created an account at [Pusher](https://Pusher.com "Pusher's Homepage")
+* You will need your app_id, key and secret.
+* You have enabled client events on your App settings tab after logging into [Pusher](https://Pusher.com "Pusher's Homepage")
 
 
 ###Installing the Pusher Notification Module
-1. Go to [Pusher Notification Module](https://www.drupal.org/project/push_notifications"Pusher Module Download Page"), download and install the module.
-2. Run an update with Drush to pull in dependencies (aka “drush up”).
-3. Configure the module (`<name_of_your_Drupal_website>/admin/config/pusher_integration`). Enter your Pusher *app_id*, *app key* and *secret* - those can be seen when you login into the  [Pusher](https://pusher.com "Pusher's Homepage") website and create an app. Choose the same cluster you are using for your app to be used by the Drupal module and save your configuration. 
-
-  Note: Enabling debug logging on Drupal Watchdog is not recommended for production.
-
-4. Save your configuration and check for any additional modules that need to be installed.
+1. Download or copy the link of the module from the [Pusher Notification Module Download Page ](https://www.drupal.org/project/push_notifications).
+2. Install it by going to your Drupal extensions admin page and either upload it or paste the link.
+3. Run an update with Drush to pull in dependencies (aka “drush up”).
+4. Configure the module (`<name_of_your_Drupal_website>/admin/config/Pusher_integration`). Enter your Pusher *app_id*, *app key* and *secret* - those can be seen when you login into the  [Pusher](https://Pusher.com "Pusher's Homepage") website and create an app. Choose the same cluster you are using for your app to be used by the Drupal module and save your configuration.
+5. Enable the module.
+6. Save your configuration and check for any additional modules that need to be installed.
 
 
 ###Configuring the Channel-Path-Map
 
 To use Pusher, you must create a mapping between the Pusher channels and your pages/paths.
-
 For each specific page/path on your website, you need to configure a channel.
-
 Open the <b>Channel-Path-Map</b> tab and enter a Pusher channel name and a *path pattern*. Since the path patterns support regex, you can quickly and easily create global channels that affect your whole site, or just certain sections of your Drupal website.
 
-
-PUSHER CHANNEL NAME can contain the following values:
+Pusher CHANNEL NAME can contain the following values:
 
 * presence-ANYSTRING: to create a presence channel
 * private-ANYSTRING: to create a private channel
@@ -60,70 +52,61 @@ PUSHER CHANNEL NAME can contain the following values:
 ###Setting up the Dependency
 In your *.info.yml file, you need to set up the dependency so that Drupal knows that installing your module will require installing this one as well.
 
->`name: MyModule`
+```yaml
+name: MyModule
+type: module
+description: Some description here.
+package: MyModule
+core: 8.x
+dependencies:
+  - Pusher_integration:Pusher_integration
+```
 
->`type: module` 
-
->`description: Some description here.`
-
->`package: MyModule`
-
->`core: 8.x`
-
->`dependencies:`
-
->` - pusher_integration:pusher_integration`
-
-
-###Configuring the Server-Side PHP 
+###Configuring the Server-Side PHP
 
 On the server side (in your app or module) you can simply broadcast commands as follows:
 
-```PHP
+```java
+    use Drupal\Pusher_integration\Controller\PusherController;
 
-       use Drupal\pusher_integration\Controller\PusherController;
+    ...
 
-  ...
+    $this->Pusher = new PusherController( $configFactory, $currentUser );
 
-       `$this->pusher = new PusherController( $configFactory, $currentUser );`
+    $data = array('someVar'  => 'Some value',
+                  'otherVar' => 'Some other value');
 
-       `$data = array(`
-
-                  `'someVar' => 'Some value',`
-
-                  `'anotherVar' => 'Some other value'
-                   );
-
-        `$this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );
+    $this->Pusher->broadcastMessage( $this->configFactory,
+				                            'my-channel-name-here',
+                                    'my-event-name-here',
+                                     $data );
 ```
-
-
 
 
 Here is a more pseudo-complete example, with dependency injection:
 
 
-```php
+```java
 namespace Drupal\my_module\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Config\ConfigFactory;
 use Drupal\Core\Session\AccountInterface;
 
-use Drupal\pusher_integration\Controller\PusherController;
+use Drupal\Pusher_integration\Controller\PusherController;
 
 class MyController extends ControllerBase {
 
   protected $configFactory;
   protected $currentUser;
-  protected $pusher;
+  protected $Pusher;
 
   public function __construct( ConfigFactory $configFactory, AccountInterface $account )
   {
     $this->configFactory = $configFactory;
     $this->currentUser = $account;
 
-    $this->pusher = new PusherController( $configFactory, $currentUser );
+    $this->Pusher = new PusherController( $configFactory, $currentUser );
   }
 
   /**
@@ -147,7 +130,10 @@ class MyController extends ControllerBase {
       'anotherVar' => 'Some other value'
     );
 
-    $this->pusher->broadcastMessage( $this->configFactory, 'my-channel-name-here', 'my-event-name-here', $data );
+    $this->Pusher->broadcastMessage($this->configFactory,
+                                    'my-channel-name-here',
+                                    'my-event-name-here',
+                                    $data);
 
 		...
   }
@@ -158,11 +144,11 @@ class MyController extends ControllerBase {
 ### Configuring the Client-Side Javascript
 
 
-The module will create a global Javascript object called pusher. You may use it to access the Pusher connection that is created automatically for you on page loads. Additionally, it will create the following global Javascript variables that can be used to access various Pusher channels:
+The module will create a global Javascript object called Pusher. You may use it to access the Pusher connection that is created automatically for you on page loads. Additionally, it will create the following global Javascript variables that can be used to access various Pusher channels:
 
-pusher*
+Pusher*
 the global Pusher object
-*pusherChannels*
+*PusherChannels*
 array of public channels the user is subscribed to.
 *privateChannels*
 array of private channels the user is subscribed to.
@@ -174,12 +160,12 @@ Here is an example of creating your own channel and subscribing to an event:
 ```javascript
 var myChannel;
 
-if (pusher)
+if (Pusher)
 {
-  myChannel = pusher.subscribe(‘your-channel-name-here');
+  myChannel = Pusher.subscribe(‘your-channel-name-here');
 
   // Bind to the “your-event-name-here" event, so we can listen for it to come across
-  pusher.bind(‘your-event-name-here', function(data) {
+  Pusher.bind(‘your-event-name-here', function(data) {
 	// Access your event information via the "data" object once the event is received by the client/browser
 	console.log( data );
   });
